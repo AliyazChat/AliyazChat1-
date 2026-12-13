@@ -33,7 +33,7 @@ function Auth() {
         if (f.password !== f.confirm) throw Error('Konfirmasi password tidak sama');
         const email = f.email || `${username}@${process.env.NEXT_PUBLIC_USER_DOMAIN}`;
         const { error } = await sb.auth.signUp({ email, password: f.password, options: { data: { username } } });
-        if (error) throw Error('Gagal daftar. Username atau email mungkin sudah dipakai.');
+        if (error) throw Error(error.message);
       } else {
         const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) });
         const j = await r.json();
